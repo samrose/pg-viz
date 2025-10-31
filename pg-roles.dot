@@ -1,0 +1,56 @@
+digraph pg_roles {
+  rankdir=LR;
+  node [shape=box, style=rounded];
+  edge [fontsize=10];
+
+  // Role nodes
+  "anon" [label=<<b>anon</b>>, color="green", fillcolor="#ccffcc", style="rounded,filled"];
+  "authenticated" [label=<<b>authenticated</b>>, color="green", fillcolor="#ccffcc", style="rounded,filled"];
+  "authenticator" [label=<<b>authenticator</b>>, color="green", fillcolor="#ccffcc", style="rounded,filled"];
+  "dashboard_user" [label=<<b>dashboard_user</b><br/><i>postgres: TEMPORARY, CREATE, CREATE, CONNECT, TEMPORARY, CREATE, CONNECT, TEMPORARY, CONNECT</i>>, color="green", fillcolor="#ccffcc", style="rounded,filled"];
+  "pg_checkpoint" [label=<<b>pg_checkpoint</b>>, color="green", fillcolor="#ccffcc", style="rounded,filled"];
+  "pg_create_subscription" [label=<<b>pg_create_subscription</b>>, color="green", fillcolor="#ccffcc", style="rounded,filled"];
+  "pg_database_owner" [label=<<b>pg_database_owner</b>>, color="green", fillcolor="#ccffcc", style="rounded,filled"];
+  "pg_execute_server_program" [label=<<b>pg_execute_server_program</b>>, color="green", fillcolor="#ccffcc", style="rounded,filled"];
+  "pg_maintain" [label=<<b>pg_maintain</b>>, color="green", fillcolor="#ccffcc", style="rounded,filled"];
+  "pg_monitor" [label=<<b>pg_monitor</b>>, color="green", fillcolor="#ccffcc", style="rounded,filled"];
+  "pg_read_all_data" [label=<<b>pg_read_all_data</b>>, color="green", fillcolor="#ccffcc", style="rounded,filled"];
+  "pg_read_all_settings" [label=<<b>pg_read_all_settings</b>>, color="green", fillcolor="#ccffcc", style="rounded,filled"];
+  "pg_read_all_stats" [label=<<b>pg_read_all_stats</b>>, color="green", fillcolor="#ccffcc", style="rounded,filled"];
+  "pg_read_server_files" [label=<<b>pg_read_server_files</b>>, color="green", fillcolor="#ccffcc", style="rounded,filled"];
+  "pg_signal_backend" [label=<<b>pg_signal_backend</b>>, color="green", fillcolor="#ccffcc", style="rounded,filled"];
+  "pg_stat_scan_tables" [label=<<b>pg_stat_scan_tables</b>>, color="green", fillcolor="#ccffcc", style="rounded,filled"];
+  "pg_use_reserved_connections" [label=<<b>pg_use_reserved_connections</b>>, color="green", fillcolor="#ccffcc", style="rounded,filled"];
+  "pg_write_all_data" [label=<<b>pg_write_all_data</b>>, color="green", fillcolor="#ccffcc", style="rounded,filled"];
+  "pg_write_server_files" [label=<<b>pg_write_server_files</b>>, color="green", fillcolor="#ccffcc", style="rounded,filled"];
+  "pgbouncer" [label=<<b>pgbouncer</b>>, color="green", fillcolor="#ccffcc", style="rounded,filled"];
+  "postgres" [label=<<b>postgres</b><br/><i>postgres: TEMPORARY, CREATE, TEMPORARY, CONNECT, CREATE, CREATE, TEMPORARY, CONNECT, CONNECT</i>>, color="green", fillcolor="#ccffcc", style="rounded,filled"];
+  "service_role" [label=<<b>service_role</b>>, color="green", fillcolor="#ccffcc", style="rounded,filled"];
+  "supabase_admin" [label=<<b>supabase_admin</b><br/><i>template0: CONNECT, CREATE, TEMPORARY, CONNECT</i><br/><i>template1: CONNECT, TEMPORARY, CONNECT, CREATE</i>>, color="green", fillcolor="#ccffcc", style="rounded,filled"];
+  "supabase_auth_admin" [label=<<b>supabase_auth_admin</b>>, color="green", fillcolor="#ccffcc", style="rounded,filled"];
+  "supabase_etl_admin" [label=<<b>supabase_etl_admin</b><br/><i>postgres: CREATE, CREATE, CONNECT, TEMPORARY, CREATE, CONNECT, TEMPORARY, CONNECT, TEMPORARY</i>>, color="green", fillcolor="#ccffcc", style="rounded,filled"];
+  "supabase_read_only_user" [label=<<b>supabase_read_only_user</b>>, color="green", fillcolor="#ccffcc", style="rounded,filled"];
+  "supabase_replication_admin" [label=<<b>supabase_replication_admin</b>>, color="green", fillcolor="#ccffcc", style="rounded,filled"];
+  "supabase_storage_admin" [label=<<b>supabase_storage_admin</b>>, color="green", fillcolor="#ccffcc", style="rounded,filled"];
+
+  // Role memberships
+  "authenticator" -> "supabase_storage_admin" [label="INHERIT", color="black"];
+  "pg_read_all_data" -> "supabase_read_only_user" [label="INHERIT", color="black"];
+  "pg_monitor" -> "supabase_read_only_user" [label="INHERIT", color="black"];
+  "pg_monitor" -> "supabase_etl_admin" [label="INHERIT", color="black"];
+  "pg_read_all_data" -> "supabase_etl_admin" [label="INHERIT", color="black"];
+  "authenticated" -> "postgres" [label="INHERIT", color="black"];
+  "pg_signal_backend" -> "postgres" [label="INHERIT", color="black"];
+  "pg_create_subscription" -> "postgres" [label="INHERIT", color="black"];
+  "authenticator" -> "postgres" [label="INHERIT", color="black"];
+  "pg_read_all_data" -> "postgres" [label="INHERIT", color="black"];
+  "service_role" -> "postgres" [label="INHERIT", color="black"];
+  "pg_monitor" -> "postgres" [label="INHERIT", color="black"];
+  "anon" -> "postgres" [label="INHERIT", color="black"];
+  "pg_read_all_settings" -> "pg_monitor" [label="INHERIT", color="black"];
+  "pg_read_all_stats" -> "pg_monitor" [label="INHERIT", color="black"];
+  "pg_stat_scan_tables" -> "pg_monitor" [label="INHERIT", color="black"];
+  "service_role" -> "authenticator" [label="INHERIT", color="black"];
+  "authenticated" -> "authenticator" [label="INHERIT", color="black"];
+  "anon" -> "authenticator" [label="INHERIT", color="black"];
+}
